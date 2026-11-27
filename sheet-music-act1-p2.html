@@ -116,6 +116,536 @@
 <div class="aiunites-bar"><div class="aiunites-bar-content" id="wb-content"><a href="https://aiunites.github.io/aiunites-site/" class="aiunites-bar-brand">&#9670; AIUNITES</a><span class="aiunites-bar-divider">|</span></div></div>
 <button class="wb-arrow wb-right" id="wb-right" aria-label="Scroll webring right">&#8250;</button>
 <script>(function(){var IS_LOCAL=location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';var BASE=IS_LOCAL?'/':'https://aiunites.github.io/';var JSON_URL=IS_LOCAL?'/aiunites-site/data/webring.json':'https://aiunites.github.io/aiunites-site/data/webring.json';var c=document.getElementById('wb-content'),l=document.getElementById('wb-left'),r=document.getElementById('wb-right');function buildBar(sites){sites.forEach(function(s){var a=document.createElement('a');a.href=(IS_LOCAL?BASE+s.repo+'/index.html':BASE+s.repo+'/');a.textContent=s.name;if(location.pathname.indexOf(s.repo)!==-1)a.className='aiunites-bar-active';c.appendChild(a);});setupArrows();}function setupArrows(){if(!c||!l||!r)return;function upd(){var atL=c.scrollLeft<8,atR=c.scrollLeft>=c.scrollWidth-c.clientWidth-8;l.style.opacity=atL?'0':'1';l.style.pointerEvents=atL?'none':'auto';r.style.opacity=atR?'0':'1';r.style.pointerEvents=atR?'none':'auto';}l.onclick=function(){c.scrollBy({left:-220,behavior:'smooth'});};r.onclick=function(){c.scrollBy({left:220,behavior:'smooth'});};c.addEventListener('scroll',upd,{passive:true});upd();}var FB=[{name:'\uD83C\uDF0C COSMOS',repo:'cosmostheopera-site'},{name:'AIZines',repo:'aizines-app'},{name:'AIByJob',repo:'aibyjob-demo'},{name:'Redomy',repo:'redomy-demo'},{name:'VideoBate',repo:'videobate-site'},{name:'\uD83C\uDFA4 VoiceStry',repo:'voicestry-site'},{name:'FurnishThings',repo:'furnishthings-site'},{name:'BizStry',repo:'bizstry-site'},{name:'AI YHWH',repo:'aiyhwh-site'},{name:'Cloudsion',repo:'cloudsion-site'},{name:'Gameatica',repo:'gameatica-site'},{name:'UptownIT',repo:'uptownit-site'},{name:'InThisWorld',repo:'inthisworld-site'},{name:'ERPise',repo:'erpise-site'},{name:'ERPize',repo:'erpize-site'},{name:'AITSQL',repo:'aitsql-site'}];fetch(JSON_URL).then(function(r){return r.json();}).then(buildBar).catch(function(){buildBar(FB);});})()</script>
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">🌌 COSMOS</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="notation.html">Vocal Notation</a>
+      <a href="composition.html">AI Composition</a>
+      <a href="gallery.html">Hubble Gallery</a>
+      <a href="sheet-music.html" class="active">Sheet Music</a>
+      <a href="words.html">Words</a>
+      <a href="composer.html">Composer</a>
+    </div>
+  </nav>
+  <div class="sheet-nav">
+    <div class="sheet-nav-inner">
+      <a href="sheet-music.html">Index</a>
+      <a href="sheet-music-act1-p1.html">Act I: 1-2</a>
+      <a href="sheet-music-act1-p2.html" class="active">Act I: 3-5</a>
+      <a href="sheet-music-act2.html">Act II</a>
+      <a href="sheet-music-act3-p1.html">Act III: 1-2</a>
+      <a href="sheet-music-act3-p2.html" class="climax">Act III: 3-5 ★</a>
+    </div>
+  </div>
+  <header class="act-header">
+    <h1>🌅 ACT I — WE COME (Part 2)</h1>
+    <p>Scenes 3-5: "A Window", "I Sing", and "We Come" — <span style="color: var(--accent-green);">🔊 Audio + Auto-Scroll</span></p>
+  </header>
+  <div class="audio-banner">
+    <div class="audio-banner-icon">🎵</div>
+    <div class="audio-banner-text">
+      <h3>Audio Playback with Auto-Scroll</h3>
+      <p>Click to enable synthesized audio. The page scrolls to follow the music.</p>
+    </div>
+    <button class="audio-init-btn" id="audioInitBtn" onclick="initAudio()">Enable Audio</button>
+    <button class="play-all-btn" id="playAllBtn" onclick="playFullOpera()" disabled>▶ Play Full Opera</button>
+  </div>
+  <div class="voice-guide">
+    <span class="voice-guide-label">🎼 Voice Guide:</span>
+    <span><b>Pure</b> = Clean tone</span>
+    <span><b>Choir</b> = Vocal warmth</span>
+    <span><b>Organ</b> = Sacred/church</span>
+    <span><b>Strings</b> = Orchestral</span>
+    <span><b>Rich</b> = Full harmonics</span>
+    <span class="voice-guide-tip">💡 Select multiple for layered sound!</span>
+  </div>
+  <div class="floating-controls" id="floatingControls">
+    <span class="continuous-badge" id="continuousBadge" style="display:none;">FULL OPERA</span>
+    <div class="now-playing-note" id="floatingNote">--</div>
+    <div class="now-playing-text" id="floatingText">Ready</div>
+    <div class="floating-progress"><div class="floating-progress-bar" id="floatingProgress"></div></div>
+    <div class="voice-options" id="voiceOptions">
+      <label class="voice-checkbox" title="Clean sine wave"><input type="checkbox" value="pure" checked onchange="changeVoice()"><span>🎵</span></label>
+      <label class="voice-checkbox" title="Choir pad"><input type="checkbox" value="choir" onchange="changeVoice()"><span>🎤</span></label>
+      <label class="voice-checkbox" title="Organ"><input type="checkbox" value="organ" onchange="changeVoice()"><span>🎹</span></label>
+      <label class="voice-checkbox" title="Strings"><input type="checkbox" value="strings" onchange="changeVoice()"><span>🎻</span></label>
+      <label class="voice-checkbox" title="Rich harmonics"><input type="checkbox" value="rich" onchange="changeVoice()"><span>✨</span></label>
+    </div>
+    <button class="floating-btn play-btn-float" id="playPauseBtn" onclick="togglePlayPause()" title="Play/Pause">▶ Play</button>
+    <button class="floating-btn stop-btn-float" onclick="stopAll()" title="Stop">■ Stop</button>
+    <button class="floating-btn loop-btn active" id="loopBtn" onclick="toggleLoop()" title="Loop current scene">↻ Loop</button>
+  </div>
+  <main class="content">
+    <!-- SCENE 3: A WINDOW -->
+    <section class="score-section" id="a-window">
+      <div class="score-header">
+        <div class="score-header-info">
+          <h3>Scene 3: "A Window" — Complete Score</h3>
+          <div class="score-meta">
+            <span>🎤 Observer (Mezzo-Soprano)</span>
+            <span>⏱️ Reflective ♩= 66</span>
+            <span>🔑 A minor</span>
+            <span>📏 4/4</span>
+          </div>
+        </div>
+        <button class="play-btn" id="playScene3" onclick="togglePlay('scene3')" disabled>▶ Play Scene 3</button>
+      </div>
+      <div class="score-block">
+<div class="measure-block" id="s3m1">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 1-8: "a window is a mirror"                          p (mysterious)
+│  ♩A4 ─→ ♩G4 ─→ ♩E4 ─→ ●D4~~~~~~~~  (descending: reflection)    [M→M→CM→C]
+│  "a      win-    dow     is a mirror~~~~"
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s3m2">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 9-16: "that only shows you your face"                mp
+│  ♩E4 ─→ ♩F4 ─→ ♩G4 ─→ ♩A4 ─→ ●B4~~~~  (ascending)              [C→CM→M→HM→H]
+│  "that   on-     ly      shows    you your face~~~~"
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s3m3">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 17-24: "when the lights are on"                      mp
+│  ♩A4 ─→ ♩G4 ─→ ♩F4 ─→ ●E4~~~~~~~~  (descending)                [M→M→CM→C]
+│  "when   the     lights   are on~~~~~~~~"
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s3m4">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 25-40: "but when the lights go out..."               mf (revelation)
+│  ♩E4 ─→ ♩D4 ─→ ●C4~~~~  "but when the lights go out..."        [C→C→C] p
+│  ♩E4 ─→ ♩F4 ─→ ♩G4 ─→ ●A4~~~~  "you can see through~~~~~"      [CM→M→M→HM] mf
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block climax-section" id="s3m5">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 41-56: "close your eyes and see through"         f ★ CLIMAX ★
+│  ♩E4 ─→ ♩F4 ─→ ♩G4 ─→ ♩A4 ─→ ♩B4 ─→ ●C5~~~~~~~~  (ascending)   [C→CM→M→HM→H→H]
+│  "close  your    eyes    and     see     ★ through ★~~~~~~~~"   fff
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s3m6">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 57-72: "the window to the universe"                  mf → p
+│  ♩A4 ─→ ♩G4 ─→ ♩E4 ─→ ●D4~~~~~~~~  (descending)                [M→M→CM→C]
+│  "the    win-    dow     to the universe~~~~"                   p, fading
+└────────────────────────────────────────────────────────────────────────────</div>
+      </div>
+      <div class="score-annotation">
+        <strong>Performance Notes:</strong> "A Window" explores the metaphor of perception. The contrast between "lights on" (seeing only yourself) and "lights out" (seeing through to the universe) is central. Build to the climax on "see through," then fade with wonder.
+      </div>
+    </section>
+
+    <!-- SCENE 4: I SING -->
+    <section class="score-section" id="i-sing">
+      <div class="score-header">
+        <div class="score-header-info">
+          <h3>Scene 4: "I Sing" — Complete Score</h3>
+          <div class="score-meta">
+            <span>🎤 SATB Chorus + Soprano Solo</span>
+            <span>⏱️ Joyful ♩= 88</span>
+            <span>🔑 G major</span>
+            <span>📏 4/4</span>
+          </div>
+        </div>
+        <button class="play-btn" id="playScene4" onclick="togglePlay('scene4')" disabled>▶ Play Scene 4</button>
+      </div>
+      <div class="score-block">
+<div class="measure-block" id="s4m1">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 1-8: "i sing because i can"                          mf (joyful)
+│  ♩G4 ─→ ♩A4 ─→ ♩B4 ─→ ●D5~~~~~~~~  (ascending)                 [M→HM→H→H]
+│  "i      sing    be-     cause i can~~~~"
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s4m2">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 9-16: "i sing because i must"                        mf
+│  ♩G4 ─→ ♩A4 ─→ ♩B4 ─→ ●C5~~~~~~~~  (ascending)                 [M→HM→H→H]
+│  "i      sing    be-     cause i must~~~~"
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s4m3">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 17-24: "i sing for the joy of singing"               f
+│  ♩G4 ─→ ♩A4 ─→ ♩B4 ─→ ♩C5 ─→ ●D5~~~~  (ascending)              [M→HM→H→H→H]
+│  "i      sing    for     the     joy of singing~~~~"
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s4m4">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 25-40: "and in my song there is..."                  mf
+│  ♩D5 ─→ ♩C5 ─→ ♩B4 ─→ ●A4~~~~  "and in my song~~~"             [H→H→H→HM]
+│  ♩B4 ─→ ♩C5 ─→ ●D5~~~~  "everything i trust~~~~"               [H→H→H]
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block climax-section" id="s4m5">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 41-56: "LOVE!"                                   fff ★★★ CLIMAX ★★★
+│
+│  ╔═══════════════════════════════════════════════════════════════════════╗
+│  ║   ●G5~~~~~~~~~~~~~~~~~~~~~~~~  "★★★ LOVE! ★★★"  [H] fff               ║
+│  ║   SOPRANO SOLO - Full chorus holds harmony underneath                 ║
+│  ╚═══════════════════════════════════════════════════════════════════════╝
+│
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s4m6">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 57-72: "i sing for love"                             mf → pp
+│  ♩G4 ─→ ♩A4 ─→ ♩B4 ─→ ●G4~~~~~~~~  (returning)                 [M→HM→H→M]
+│  "i      sing    for     love~~~~~~~~~"                         pp, tender
+└────────────────────────────────────────────────────────────────────────────</div>
+      </div>
+      <div class="score-annotation">
+        <strong>Performance Notes:</strong> "I Sing" celebrates the act of singing itself. The chorus builds joyfully, with the soprano exploding on "LOVE!" at the climax. The final "for love" should be tender and intimate.
+      </div>
+    </section>
+
+    <!-- SCENE 5: WE COME -->
+    <section class="score-section" id="we-come">
+      <div class="score-header">
+        <div class="score-header-info">
+          <h3>Scene 5: "We Come" — Complete Score (Act I Finale)</h3>
+          <div class="score-meta">
+            <span>🎤 All Soloists + Full Chorus</span>
+            <span>⏱️ Grandioso ♩= 72</span>
+            <span>🔑 C major</span>
+            <span>📏 4/4</span>
+          </div>
+        </div>
+        <button class="play-btn" id="playScene5" onclick="togglePlay('scene5')" disabled>▶ Play Scene 5</button>
+      </div>
+      <div class="score-block">
+<div class="measure-block" id="s5m1">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 1-8: "we come from the stars"                        f (majestic)
+│  ♩C4 ─→ ♩E4 ─→ ♩G4 ─→ ●C5~~~~~~~~  (ascending)                 [C→CM→M→H]
+│  "we     come    from    the stars~~~~"                         FULL CHORUS
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s5m2">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 9-16: "and to the stars we shall return"             f
+│  ♩C5 ─→ ♩B4 ─→ ♩A4 ─→ ♩G4 ─→ ♩E4 ─→ ●C4~~~~  (descending)      [H→HM→M→M→CM→C]
+│  "and    to      the     stars   we shall  return~~~~"
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s5m3">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 17-32: "we are made of stardust"                     mf
+│  ♩E4 ─→ ♩F4 ─→ ♩G4 ─→ ♩A4 ─→ ●B4~~~~  (ascending)              [C→CM→M→HM→H]
+│  "we     are     made    of      stardust~~~~"
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s5m4">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 33-48: "cosmic travelers on this journey"            mf
+│  ♩G4 ─→ ♩A4 ─→ ♩B4 ─→ ♩C5 ─→ ●D5~~~~  (ascending)              [M→HM→H→H→H]
+│  "cos-   mic     tra-    vel-    ers on this journey~~~~"
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block climax-section" id="s5m5">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 49-72: "WE COME!"                                fff ★★★ ACT FINALE ★★★
+│
+│  ╔═══════════════════════════════════════════════════════════════════════╗
+│  ║   ●G5 ═══ ●E5 ═══ ●C5 ═══ ●G4 ═══ ●C4  (Full C major chord)          ║
+│  ║   "★★★ WE COME! ★★★"  [H] fff - ALL VOICES, all forces               ║
+│  ╚═══════════════════════════════════════════════════════════════════════╝
+│
+└────────────────────────────────────────────────────────────────────────────</div>
+<div class="measure-block" id="s5m6">┌────────────────────────────────────────────────────────────────────────────
+│  MEASURES 73-80: "we come..." (fading)                         pp
+│  ●C4~~~~~~~~~~~~~~~~~~~~~~~~  "we come..."                     [C] pp
+│  fading into silence — INTERMISSION - END OF ACT I
+└────────────────────────────────────────────────────────────────────────────</div>
+      </div>
+      <div class="score-annotation">
+        <strong>Performance Notes:</strong> "We Come" is the triumphant finale of Act I. All voices unite in declaration of cosmic origin. The final "WE COME!" should be held as long as possible, then fade to a whispered reprise leading to intermission.
+      </div>
+    </section>
+
+    <div class="sheet-nav" style="margin-top: 40px; border-top: 1px solid rgba(255,255,255,0.05); border-bottom: none;">
+      <div class="sheet-nav-inner">
+        <a href="sheet-music.html">Index</a>
+        <a href="sheet-music-act1-p1.html">Act I: 1-2</a>
+        <a href="sheet-music-act1-p2.html" class="active">Act I: 3-5</a>
+        <a href="sheet-music-act2.html">Act II</a>
+        <a href="sheet-music-act3-p1.html">Act III: 1-2</a>
+        <a href="sheet-music-act3-p2.html" class="climax">Act III: 3-5 ★</a>
+      </div>
+    </div>
+    <nav class="page-nav">
+      <a href="sheet-music-act1-p1.html">← Act I Part 1</a>
+      <a href="sheet-music-act2.html">Act II →</a>
+    </nav>
+  </main>
+  <footer class="footer">
+    <p>© 2002-2026 COSMOS the OPERA. All Rights Reserved. DMCA Protected.<br>
+    <a href="index.html">Home</a> | <a href="sheet-music.html">Sheet Music Index</a></p>
+  </footer>
+  <script>
+let audioReady=false,synths=[],reverb=null,chorus=null,isPlaying={},currentMeasure=null,currentScene=null,continuousMode=false,loopMode=true,activeVoices=['pure'];
+
+const voicePresets={
+  pure:{osc:'sine',attack:0.1,decay:0.2,sustain:0.85,release:1.2,vol:-6},
+  choir:{osc:'triangle',attack:0.15,decay:0.3,sustain:0.9,release:1.5,vol:-8},
+  organ:{osc:'square',attack:0.01,decay:0.1,sustain:0.95,release:0.3,vol:-12},
+  strings:{osc:'sawtooth',attack:0.3,decay:0.4,sustain:0.8,release:2,vol:-10},
+  rich:{osc:'fatsine',attack:0.12,decay:0.25,sustain:0.88,release:1.4,vol:-8}
+};
+
+function createSynths(){
+  synths.forEach(s=>{s.disconnect();s.dispose();});
+  synths=[];
+  const checkboxes=document.querySelectorAll('.voice-checkbox input:checked');
+  activeVoices=[...checkboxes].map(cb=>cb.value);
+  if(activeVoices.length===0){activeVoices=['pure'];document.querySelector('.voice-checkbox input[value="pure"]').checked=true;}
+  activeVoices.forEach(voice=>{
+    const p=voicePresets[voice];
+    const s=new Tone.PolySynth(Tone.Synth,{oscillator:{type:p.osc},envelope:{attack:p.attack,decay:p.decay,sustain:p.sustain,release:p.release},volume:p.vol});
+    s.connect(chorus);
+    synths.push(s);
+  });
+}
+
+function changeVoice(){
+  if(audioReady)createSynths();
+}
+
+function updateFloatingState(playing){
+  const fc=document.getElementById('floatingControls');
+  if(playing){fc.classList.add('playing');}else{fc.classList.remove('playing');}
+}
+const NEXT_PAGE='sheet-music-act2.html';
+const PAGE_SCENES=['scene3','scene4','scene5'];
+
+const scene3Data={tempo:66,notes:[
+{note:'A4',duration:1,text:'a',dyn:0.4,m:'s3m1'},
+{note:'G4',duration:1,text:'win-',dyn:0.4,m:'s3m1'},
+{note:'E4',duration:1,text:'dow',dyn:0.4,m:'s3m1'},
+{note:'D4',duration:2.5,text:'mirror',dyn:0.4,m:'s3m1'},
+{note:null,duration:0.5,m:'s3m1'},
+{note:'E4',duration:1,text:'that',dyn:0.5,m:'s3m2'},
+{note:'F4',duration:1,text:'on-',dyn:0.5,m:'s3m2'},
+{note:'G4',duration:1,text:'ly',dyn:0.55,m:'s3m2'},
+{note:'A4',duration:1,text:'shows',dyn:0.6,m:'s3m2'},
+{note:'B4',duration:2.5,text:'face',dyn:0.65,m:'s3m2'},
+{note:null,duration:0.5,m:'s3m2'},
+{note:'A4',duration:1,text:'when',dyn:0.5,m:'s3m3'},
+{note:'G4',duration:1,text:'the',dyn:0.5,m:'s3m3'},
+{note:'F4',duration:1,text:'lights',dyn:0.5,m:'s3m3'},
+{note:'E4',duration:2.5,text:'on',dyn:0.5,m:'s3m3'},
+{note:null,duration:0.5,m:'s3m3'},
+{note:'E4',duration:1,text:'but',dyn:0.4,m:'s3m4'},
+{note:'D4',duration:1,text:'when',dyn:0.4,m:'s3m4'},
+{note:'C4',duration:2,text:'out...',dyn:0.35,m:'s3m4'},
+{note:'E4',duration:0.75,text:'you',dyn:0.5,m:'s3m4'},
+{note:'F4',duration:0.75,text:'can',dyn:0.55,m:'s3m4'},
+{note:'G4',duration:0.75,text:'see',dyn:0.6,m:'s3m4'},
+{note:'A4',duration:2,text:'through',dyn:0.65,m:'s3m4'},
+{note:null,duration:0.5,m:'s3m4'},
+{note:'E4',duration:0.5,text:'close',dyn:0.6,m:'s3m5'},
+{note:'F4',duration:0.5,text:'your',dyn:0.65,m:'s3m5'},
+{note:'G4',duration:0.5,text:'eyes',dyn:0.7,m:'s3m5'},
+{note:'A4',duration:0.5,text:'and',dyn:0.75,m:'s3m5'},
+{note:'B4',duration:0.75,text:'see',dyn:0.85,m:'s3m5'},
+{note:'C5',duration:4,text:'through',dyn:1.0,m:'s3m5'},
+{note:null,duration:0.5,m:'s3m5'},
+{note:'A4',duration:1,text:'the',dyn:0.5,m:'s3m6'},
+{note:'G4',duration:1,text:'win-',dyn:0.45,m:'s3m6'},
+{note:'E4',duration:1,text:'dow',dyn:0.4,m:'s3m6'},
+{note:'D4',duration:3,text:'universe',dyn:0.35,m:'s3m6'}
+]};
+
+const scene4Data={tempo:88,notes:[
+{note:'G4',duration:0.75,text:'i',dyn:0.6,m:'s4m1'},
+{note:'A4',duration:0.75,text:'sing',dyn:0.6,m:'s4m1'},
+{note:'B4',duration:0.75,text:'be-',dyn:0.65,m:'s4m1'},
+{note:'D5',duration:2.5,text:'cause i can',dyn:0.7,m:'s4m1'},
+{note:null,duration:0.5,m:'s4m1'},
+{note:'G4',duration:0.75,text:'i',dyn:0.6,m:'s4m2'},
+{note:'A4',duration:0.75,text:'sing',dyn:0.6,m:'s4m2'},
+{note:'B4',duration:0.75,text:'be-',dyn:0.65,m:'s4m2'},
+{note:'C5',duration:2.5,text:'cause i must',dyn:0.7,m:'s4m2'},
+{note:null,duration:0.5,m:'s4m2'},
+{note:'G4',duration:0.5,text:'i',dyn:0.7,m:'s4m3'},
+{note:'A4',duration:0.5,text:'sing',dyn:0.7,m:'s4m3'},
+{note:'B4',duration:0.5,text:'for',dyn:0.75,m:'s4m3'},
+{note:'C5',duration:0.5,text:'the',dyn:0.75,m:'s4m3'},
+{note:'D5',duration:2.5,text:'joy of singing',dyn:0.8,m:'s4m3'},
+{note:null,duration:0.5,m:'s4m3'},
+{note:'D5',duration:0.75,text:'and',dyn:0.6,m:'s4m4'},
+{note:'C5',duration:0.75,text:'in',dyn:0.6,m:'s4m4'},
+{note:'B4',duration:0.75,text:'my',dyn:0.6,m:'s4m4'},
+{note:'A4',duration:2,text:'song',dyn:0.6,m:'s4m4'},
+{note:'B4',duration:0.75,text:'ev-',dyn:0.65,m:'s4m4'},
+{note:'C5',duration:0.75,text:'ery-',dyn:0.7,m:'s4m4'},
+{note:'D5',duration:2,text:'thing',dyn:0.75,m:'s4m4'},
+{note:null,duration:0.5,m:'s4m4'},
+{note:'G5',duration:5,text:'LOVE!',dyn:1.0,m:'s4m5'},
+{note:null,duration:1,m:'s4m5'},
+{note:'G4',duration:0.75,text:'i',dyn:0.5,m:'s4m6'},
+{note:'A4',duration:0.75,text:'sing',dyn:0.45,m:'s4m6'},
+{note:'B4',duration:0.75,text:'for',dyn:0.4,m:'s4m6'},
+{note:'G4',duration:3,text:'love',dyn:0.35,m:'s4m6'}
+]};
+
+const scene5Data={tempo:72,notes:[
+{note:'C4',duration:0.75,text:'we',dyn:0.7,m:'s5m1'},
+{note:'E4',duration:0.75,text:'come',dyn:0.7,m:'s5m1'},
+{note:'G4',duration:0.75,text:'from',dyn:0.75,m:'s5m1'},
+{note:'C5',duration:3,text:'the stars',dyn:0.8,m:'s5m1'},
+{note:null,duration:0.5,m:'s5m1'},
+{note:'C5',duration:0.5,text:'and',dyn:0.75,m:'s5m2'},
+{note:'B4',duration:0.5,text:'to',dyn:0.7,m:'s5m2'},
+{note:'A4',duration:0.5,text:'the',dyn:0.65,m:'s5m2'},
+{note:'G4',duration:0.5,text:'stars',dyn:0.6,m:'s5m2'},
+{note:'E4',duration:0.75,text:'we',dyn:0.55,m:'s5m2'},
+{note:'C4',duration:2.5,text:'return',dyn:0.5,m:'s5m2'},
+{note:null,duration:0.5,m:'s5m2'},
+{note:'E4',duration:0.75,text:'we',dyn:0.55,m:'s5m3'},
+{note:'F4',duration:0.75,text:'are',dyn:0.55,m:'s5m3'},
+{note:'G4',duration:0.75,text:'made',dyn:0.6,m:'s5m3'},
+{note:'A4',duration:0.75,text:'of',dyn:0.6,m:'s5m3'},
+{note:'B4',duration:3,text:'stardust',dyn:0.65,m:'s5m3'},
+{note:null,duration:0.5,m:'s5m3'},
+{note:'G4',duration:0.5,text:'cos-',dyn:0.6,m:'s5m4'},
+{note:'A4',duration:0.5,text:'mic',dyn:0.65,m:'s5m4'},
+{note:'B4',duration:0.5,text:'tra-',dyn:0.7,m:'s5m4'},
+{note:'C5',duration:0.5,text:'vel-',dyn:0.75,m:'s5m4'},
+{note:'D5',duration:3,text:'ers',dyn:0.8,m:'s5m4'},
+{note:null,duration:0.5,m:'s5m4'},
+{note:'C4',duration:0.5,dyn:0.9,m:'s5m5'},
+{note:'G4',duration:0.5,dyn:0.95,m:'s5m5'},
+{note:'C5',duration:0.5,dyn:0.98,m:'s5m5'},
+{note:'E5',duration:0.5,dyn:1.0,m:'s5m5'},
+{note:'G5',duration:6,text:'WE COME!',dyn:1.0,m:'s5m5'},
+{note:null,duration:1,m:'s5m5'},
+{note:'C4',duration:4,text:'we come...',dyn:0.3,m:'s5m6'}
+]};
+
+const sceneDataMap={scene3:scene3Data,scene4:scene4Data,scene5:scene5Data};
+
+async function initAudio(){
+  const btn=document.getElementById('audioInitBtn');
+  btn.textContent='Initializing...';btn.disabled=true;
+  try{
+    await Tone.start();
+    reverb=new Tone.Reverb({decay:4,wet:0.45}).toDestination();
+    chorus=new Tone.Chorus({frequency:2,delayTime:3.5,depth:0.7,wet:0.3}).connect(reverb);
+    createSynths();
+    audioReady=true;btn.textContent='✓ Audio Ready';btn.classList.add('ready');
+    document.getElementById('voiceOptions').classList.add('enabled');
+    document.getElementById('playScene3').disabled=false;
+    document.getElementById('playScene4').disabled=false;
+    document.getElementById('playScene5').disabled=false;
+    document.getElementById('playAllBtn').disabled=false;
+    checkAutoplay();
+  }catch(e){btn.textContent='Audio Failed';console.error(e);}
+}
+
+function checkAutoplay(){
+  const params=new URLSearchParams(window.location.search);
+  if(params.get('autoplay')==='continuous'){
+    continuousMode=true;
+    playAllScenesSequentially();
+  }
+}
+
+function scrollToMeasure(id){
+  if(currentMeasure)document.getElementById(currentMeasure)?.classList.remove('active');
+  const el=document.getElementById(id);
+  if(el&&id!==currentMeasure){el.classList.add('active');el.scrollIntoView({behavior:'smooth',block:'center'});currentMeasure=id;}
+}
+
+async function playScene(sceneId){
+  const data=sceneDataMap[sceneId];
+  if(!data)return;
+  const bpm=data.tempo,beatDuration=60/bpm;
+  let totalBeats=data.notes.reduce((s,n)=>s+n.duration,0),currentBeat=0;
+  const floatingControls=document.getElementById('floatingControls');
+  const progressBar=document.getElementById('floatingProgress');
+  const noteDisplay=document.getElementById('floatingNote');
+  const textDisplay=document.getElementById('floatingText');
+  updateFloatingState(true);
+  if(continuousMode){floatingControls.classList.add('continuous');document.getElementById('continuousBadge').style.display='inline';}
+  scrollToMeasure(data.notes[0].m);
+  for(let i=0;i<data.notes.length;i++){
+    if(!isPlaying[sceneId])return false;
+    const note=data.notes[i],durationSec=note.duration*beatDuration;
+    scrollToMeasure(note.m);
+    if(note.note){noteDisplay.textContent=note.note;textDisplay.textContent=note.text?'"'+note.text+'"':'♪';synths.forEach(s=>s.triggerAttackRelease(note.note,durationSec*0.9,Tone.now(),note.dyn));}
+    else{noteDisplay.textContent='—';textDisplay.textContent='(rest)';}
+    currentBeat+=note.duration;progressBar.style.width=(currentBeat/totalBeats)*100+'%';
+    await new Promise(r=>setTimeout(r,durationSec*1000));
+  }
+  return true;
+}
+
+async function togglePlay(sceneId){
+  if(!audioReady)return;
+  if(currentScene&&currentScene!==sceneId){stopAll();}
+  const btnMap={scene3:'playScene3',scene4:'playScene4',scene5:'playScene5'};
+  const playBtn=document.getElementById(btnMap[sceneId]);
+  if(isPlaying[sceneId]){stopAll();return;}
+  continuousMode=false;
+  isPlaying[sceneId]=true;currentScene=sceneId;
+  playBtn.classList.add('playing');playBtn.textContent='⏸ Playing...';
+  let completed=true;
+  while(completed&&isPlaying[sceneId]){
+    completed=await playScene(sceneId);
+    if(!loopMode||!isPlaying[sceneId])break;
+  }
+  if(!loopMode)stopAll();
+}
+
+async function playAllScenesSequentially(){
+  for(const sceneId of PAGE_SCENES){
+    if(!continuousMode)break;
+    const btnMap={scene3:'playScene3',scene4:'playScene4',scene5:'playScene5'};
+    const btn=document.getElementById(btnMap[sceneId]);
+    isPlaying[sceneId]=true;currentScene=sceneId;
+    btn.classList.add('playing');btn.textContent='⏸ Playing...';
+    const completed=await playScene(sceneId);
+    btn.classList.remove('playing');btn.textContent='▶ Play Scene '+(PAGE_SCENES.indexOf(sceneId)+3);
+    isPlaying[sceneId]=false;
+    if(!completed||!continuousMode)break;
+  }
+  if(continuousMode&&NEXT_PAGE){window.location.href=NEXT_PAGE+'?autoplay=continuous';}
+  else{stopAll();}
+}
+
+function playFullOpera(){
+  if(!audioReady)return;
+  stopAll();
+  continuousMode=true;
+  document.getElementById('playAllBtn').textContent='⏸ Playing Opera...';
+  playAllScenesSequentially();
+}
+
+function stopAll(){
+  continuousMode=false;
+  Object.keys(isPlaying).forEach(k=>isPlaying[k]=false);
+  currentScene=null;
+  ['playScene3','playScene4','playScene5'].forEach((id,i)=>{const btn=document.getElementById(id);btn.classList.remove('playing');btn.textContent='▶ Play Scene '+(i+3);});
+  document.getElementById('playAllBtn').textContent='▶ Play Full Opera';
+  document.getElementById('floatingControls').classList.remove('playing','continuous');
+  document.getElementById('continuousBadge').style.display='none';
+  document.getElementById('floatingProgress').style.width='0%';
+  document.getElementById('floatingNote').textContent='--';
+  document.getElementById('floatingText').textContent='Ready';
+  updateFloatingState(false);
+  if(currentMeasure){document.getElementById(currentMeasure)?.classList.remove('active');currentMeasure=null;}
+  if(synths.length)synths.forEach(s=>s.releaseAll());
+}
+
+function toggleLoop(){
+  loopMode=!loopMode;
+  const btn=document.getElementById('loopBtn');
+  if(loopMode){btn.classList.add('active');btn.textContent='↻ Loop';}
+  else{btn.classList.remove('active');btn.textContent='↻ Loop';}
+}
+
+function togglePlayPause(){
+  if(!audioReady){initAudio();return;}
+  if(currentScene&&isPlaying[currentScene]){
+    stopAll();
+  }else{
+    const sceneToPlay=currentScene||'scene3';
+    togglePlay(sceneToPlay);
+  }
+}
+
+function updateFloatingState(playing){
+  const fc=document.getElementById('floatingControls');
+  const ppBtn=document.getElementById('playPauseBtn');
+  if(playing){
+    fc.classList.add('playing');
+    ppBtn.classList.add('playing');
+    ppBtn.textContent='⏸ Pause';
+  }else{
+    fc.classList.remove('playing');
+    ppBtn.classList.remove('playing');
+    ppBtn.textContent='▶ Play';
+  }
+}
+
+window.onload=()=>{const params=new URLSearchParams(window.location.search);if(params.get('autoplay')==='continuous'){initAudio();}};
+  </script>
   <footer style="text-align:center;padding:16px;font-size:0.7rem;color:rgba(255,255,255,0.35);">
     <a href="https://aiunites.github.io/aiunites-site/legal.html#privacy" style="color:rgba(255,255,255,0.35);margin:0 6px;">Privacy Policy</a> ·
     <a href="https://aiunites.github.io/aiunites-site/legal.html#terms" style="color:rgba(255,255,255,0.35);margin:0 6px;">Terms of Service</a>
